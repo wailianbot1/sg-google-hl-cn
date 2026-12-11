@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wailianbot1.github.io/sg-google-hl-cn/sitemap.xml
