@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HoneyCome（甜心降临）与 Room Girl 笔记本双显卡切换、核显误调用与高刷屏卡顿优化指南（2026 PC版）</title>
+<meta name="description" content="HoneyCome（甜心降临）与 Room Girl 笔记本双显卡切换、核显误调用与高刷屏卡顿优化指南（2026 PC版）">
+<link rel="canonical" href="https://wailianbot1.github.io/sg-google-hl-cn/honeycome-room-girl-bijiben-shuangxianka-youhua.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/sg-google-hl-cn/">资料笔记</a></p>
+<h1>HoneyCome（甜心降临）与 Room Girl 笔记本双显卡切换、核显误调用与高刷屏卡顿优化指南（2026 PC版）</h1>
+<p>不少使用游戏本或轻薄独显本的玩家，在运行 HoneyCome（甜心降临）或 Room Girl 时会碰到一种非常憋屈的情况：笔记本明明配了 RTX 独显，玩大型 3A 都很流畅，一打开这两款作品却只有十几帧、转动视角掉帧严重，甚至风扇几乎不转、独显占用率一直停在 0%。这类现象十有八九不是显卡性能不够，而是 Windows 电源与图形调度错误地把游戏分配给了集成核显，或者高分高刷屏缩放与锁帧设置没有对齐。说明：本文仅作 Windows PC 端硬件调度与画面优化参考，与 ILLUSION、ILLGAMES 无隶属关系；文中提及的 HoneyCome、Room Girl、AI少女、Honey Select 2 与 PlayHome 均仅支持 Windows PC 端，无手机版、无安卓版、无 iOS 版。</p>
+<h2>一、三秒确认游戏到底有没有跑在独立显卡上</h2>
+<p>不要凭感觉猜显卡有没有工作，直接打开 Windows 任务管理器切换到「性能」标签页，进入游戏主场景并转动几次镜头，观察两个数据：</p>
+<ul><li>如果 <strong>GPU 0（Intel UHD / Iris Xe 或 AMD Radeon 核显）</strong> 3D 占用率飙到 90% 以上，而 <strong>GPU 1（NVIDIA RTX / GTX 或 AMD 独显）</strong> 占用率接近 0%，就说明系统彻底走错了显卡。</li><li>如果独显占用率波动很低、频率上不去，同时 CPU 温度很高，则大概率是电源模式停留在「节能 / 静音」，或者笔记本没插原装电源适配器触发了电池供电限频。</li></ul>
+<h2>二、Windows 11 图形设置与显卡控制面板双重绑定</h2>
+<p>相比早年系统，Windows 11 的显卡调度优先级高于驱动控制面板，因此必须两处同时设好才能彻底锁死独显运行：</p>
+<ol><li><strong>Windows 图形设置强制指定</strong>：打开「设置 -&gt; 系统 -&gt; 屏幕 -&gt; 显示卡」，点击「浏览」找到游戏根目录下的主程序（如 HoneyCome 或 Room Girl 对应的 .exe 文件，如有独立启动器也一并添加），点击「选项」并选择「高性能（显示为独立显卡型号）」后保存。</li><li><strong>NVIDIA 控制面板补充设置</strong>：右键桌面打开 NVIDIA 控制面板，进入「管理 3D 设置 -&gt; 程序设置」，添加同一个游戏主程序，将「首选图形处理器」设为「高性能 NVIDIA 处理器」，同时把「电源管理模式」改为「首选最高性能」。</li><li><strong>检查独显直连（MUX Switch）</strong>：支持独显直连的游戏本，如果长期在「混合输出」模式下运行 Unity 引擎单机，核显转发画面会带来额外延迟与帧率损耗。插电游玩时可在笔记本自带控制中心切换为独显直连并重启，流畅度提升非常明显。</li></ol>
+<h2>三、2K / 4K 高刷屏与缩放比例导致的卡顿与界面错位</h2>
+<p>现在很多笔记本自带 2.5K 165Hz 或 4K 屏幕，Windows 默认把系统缩放开到 150% 或 200%。在窗口化或无边框模式下，部分 3D 渲染管线会按超高内部分辨率叠加抗锯齿渲染，直接把 6GB–8GB 笔记本显存打满，引发掉帧甚至闪退。</p>
+<p>实操优化建议如下：</p>
+<ul><li><strong>右键主程序处理 DPI 缩放</strong>：右键游戏主程序 .exe -&gt; 属性 -&gt; 兼容性 -&gt; 更改高 DPI 设置，勾选「替代高 DPI 缩放行为」，下拉框选择「应用程序」，可避免界面按钮点不准或模糊拉伸。</li><li><strong>合理设置分辨率与帧率上限</strong>：笔记本在 15–16 寸屏幕上，将游戏内分辨率设为 1920×1080 并搭配中档抗锯齿，观感依然锐利，但显存占用能比 4K 直降一半以上。同时在显卡驱动中为该程序设置 60fps 帧率上限，可以防止场景菜单空转跑满 200 帧导致机身过热降频。</li><li><strong>参考基础配置门槛</strong>：如果调整完依然吃力，可以先对照 <a href="https://sg-google.hl.cn/playhome/honeycome-peizhi.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">HoneyCome 配置要求说明</a> 核对自己的显存与内存是否达标。</li></ul>
+<h2>四、插电、散热与常见运行排错入口</h2>
+<p>笔记本玩大型 3D 整合包一定要接通原装电源适配器，并把风扇策略调到「均衡」或「性能」档，避免 GPU 撞上温度墙后频率腰斩。如果除了卡顿外，还遇到进游戏黑屏、汉化乱码或双击没反应等基础故障，建议按顺序排查：</p>
+<ul><li><a href="https://sg-google.hl.cn/playhome/honeycome-xiazai.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">HoneyCome 下载与版本指引</a></li><li><a href="https://sg-google.hl.cn/playhome/room-girl-anzhuang.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">Room Girl PC 安装步骤</a></li><li><a href="https://sg-google.hl.cn/playhome/ai-shoujo-anzhuang.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">AI少女 PC 安装步骤</a></li><li><a href="https://sg-google.hl.cn/playhome/ai-shoujo-hs2-qubie.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">AI少女与 HS2 区别说明</a></li><li><a href="https://sg-google.hl.cn/playhome/honey-select-2-baocuo.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">Honey Select 2 常见报错排查</a></li><li><a href="https://sg-google.hl.cn/playhome/illusion-youxi-shuangji-wufanying.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">ILLUSION 游戏双击无反应排查</a></li><li><a href="https://sg-google.hl.cn/playhome/illusion-xinzuo-hanhua-luanma.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">ILLUSION 新作汉化乱码处理</a></li><li><a href="https://sg-google.hl.cn/playhome/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">PlayHome 与系列汇总入口</a></li></ul>
+<p>更多持续更新的中文整合指引与硬件适配说明，可访问 <a href="https://illusiong.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=sggoogle-1223">illusiong.com 汇总站</a> 查看。</p>
+</body>
+</html>
