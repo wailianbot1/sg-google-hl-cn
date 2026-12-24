@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Room Girl 1.41 与 PlayHome 中文路径报错、缺少运行库（VC++/DirectX）与杀毒误删恢复指南（2026 PC版）</title>
+<meta name="description" content="Room Girl 1.41 与 PlayHome 中文路径报错、缺少运行库（VC++/DirectX）与杀毒误删恢复指南（2026 PC版）">
+<link rel="canonical" href="https://wailianbot1.github.io/sg-google-hl-cn/room-girl-playhome-yunxingku-shadu-huifu.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/sg-google-hl-cn/">资料笔记</a></p>
+<h1>Room Girl 1.41 与 PlayHome 中文路径报错、缺少运行库（VC++/DirectX）与杀毒误删恢复指南（2026 PC版）</h1>
+<p>刚在 Windows 10 或 Windows 11 电脑上解压好 Room Girl 1.41 或 PlayHome 整合包的玩家，经常在第一次双击启动器时就碰壁：有的鼠标转了一圈毫无反应，有的直接弹出「由于找不到 VCRUNTIME140.dll / d3dx9_43.dll 无法继续执行代码」，还有的昨天还能正常进入、今天一打开就提示缺少关键插件文件。这些状况绝大多数属于本地系统环境与安全软件拦截问题，按顺序排查通常十分钟内就能解决。说明：本文仅作 Windows PC 单机运行排错与系统环境维护参考，与 ILLUSION、ILLGAMES 无隶属关系；文中提及的 Room Girl、PlayHome、Honey Select 2、AI少女与 HoneyCome（甜心降临）均仅支持 Windows PC 端，无手机版、无安卓版、无 iOS 版。</p>
+<h2>一、第一步检查路径规范与完整解压</h2>
+<p>基于 Unity 引擎的 PC 单机整合包对路径字符非常敏感。以下三类路径写法最容易直接导致初始化失败：</p>
+<ol><li><strong>路径中夹杂中文、日文或全角符号</strong>：例如把游戏解压在桌面（路径包含中文用户名）或「新建文件夹」里。请直接剪切到纯英文、无空格的短路径，如 D:\Games\RoomGirl 或 E:\PlayHome。</li><li><strong>在压缩软件预览窗口里直接双击 exe</strong>：没有完整解压就运行，程序找不到同级目录的 _Data 资源文件夹，必然闪退或无响应。</li><li><strong>分卷压缩包漏下或磁盘空间不足</strong>：解压前先核对所有分卷序号完整无缺，目标分区至少预留压缩包总体积两倍以上的可用空间。遇到启动器无响应时，可结合 <a href="https://sg-google.hl.cn/playhome/illusion-youxi-shuangji-wufanying.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=sggoogle-1224">双击无反应专项排查清单</a> 逐项排除。</li></ol>
+<h2>二、补齐 Windows 必备运行库（VC++ 与 DirectX）</h2>
+<p>全新安装的系统往往缺少旧版 DirectX 组件以及 Visual C++ 2015–2022（x86 与 x64）运行库，这也是弹出缺失 DLL 窗口的主要原因。</p>
+<ol><li><strong>同时安装 64 位与 32 位运行库</strong>：即使你的系统是 64 位 Windows 11，部分启动器与插件依赖库仍需要 x86 版本组件，两个架构建议一并装齐并在安装后重启电脑。</li><li><strong>补齐 DirectX 9.0c / .NET Desktop Runtime</strong>：特别是运行较早版本的整合包或 BepInEx 插件框架时，缺少对应运行库会让插件在后台静默退出，表现为进游戏后汉化和快捷键全部失效。</li></ol>
+<h2>三、处理 Windows Defender 误删与建立目录白名单</h2>
+<p>很多整合包内置的汉化注入器或插件加载器会被系统自带安全中心误判并静默移入隔离区，导致游戏原本能玩、隔天突然报错。</p>
+<ol><li><strong>检查保护历史记录并还原</strong>：打开 Windows 安全中心 → 病毒和威胁防护 → 保护历史记录，找到被隔离的游戏目录文件，点击「操作 → 还原」。</li><li><strong>在解压前添加排除项</strong>：在安全中心的「管理设置 → 添加或删除排除项」中，将专门存放单机游戏的顶层英文文件夹（如 D:\Games）加入排除列表，再重新校验或解压，即可避免核心文件被反复误删。</li></ol>
+<p>如果你在安装不同作品时遇到各自的细分报错，可以按作品查阅对应整理：<a href="https://sg-google.hl.cn/playhome/room-girl-anzhuang.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=sggoogle-1224">Room Girl 安装与常见排错</a>、<a href="https://sg-google.hl.cn/playhome/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=sggoogle-1224">PlayHome 整合包目录与说明</a>、<a href="https://sg-google.hl.cn/playhome/honey-select-2-baocuo.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=sggoogle-1224">Honey Select 2 报错排查</a>、<a href="https://sg-google.hl.cn/playhome/ai-shoujo-anzhuang.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=sggoogle-1224">AI少女安装指南</a>、<a href="https://sg-google.hl.cn/playhome/ai-shoujo-hs2-qubie.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=sggoogle-1224">AI少女与 HS2 区别说明</a>、<a href="https://sg-google.hl.cn/playhome/honeycome-xiazai.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=sggoogle-1224">HoneyCome 版本说明</a>、<a href="https://sg-google.hl.cn/playhome/honeycome-peizhi.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=sggoogle-1224">HoneyCome 硬件配置门槛</a> 与 <a href="https://sg-google.hl.cn/playhome/illusion-xinzuo-hanhua-luanma.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=sggoogle-1224">汉化乱码字体修复方法</a>。更多 PC 整合包整理与更新动态，可前往 <a href="https://illusiong.com/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=sggoogle-1224&amp;utm_content=sg-google">ILLUSIONG 资源导航主站</a> 查看。</p>
+</body>
+</html>
